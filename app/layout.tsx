@@ -20,8 +20,33 @@ const swarshDaisy = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://daseinstudioco.com"),
   title: "Dasein Studio",
   description: "Estudio independiente. Desarrollo web/software | Marketing Digital | Branding",
+  // Vista previa al compartir (Facebook/Twitter/WhatsApp): si no hay og:image,
+  // el scraper toma cualquier imagen de la página (salía la niebla del hero).
+  openGraph: {
+    title: "Dasein Studio",
+    description: "Estudio independiente. Desarrollo web/software | Marketing Digital | Branding",
+    url: "https://daseinstudioco.com",
+    siteName: "Dasein Studio",
+    locale: "es_CO",
+    type: "website",
+    images: [
+      {
+        url: "/videos/poster-astronauta.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "Dasein Studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dasein Studio",
+    description: "Estudio independiente. Desarrollo web/software | Marketing Digital | Branding",
+    images: ["/videos/poster-astronauta.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

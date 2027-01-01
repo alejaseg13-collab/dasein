@@ -71,8 +71,10 @@ export default function Hero() {
             aria-hidden="true"
             className="absolute inset-0 h-full w-full max-w-none object-cover object-[58%_45%] md:inset-auto md:left-[-10.5%] md:top-[-3.3%] md:h-auto md:w-[111%] md:[mask-image:linear-gradient(to_bottom,black_0%,black_80%,transparent_100%)] md:[-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_80%,transparent_100%)]"
           >
-            <source src="/videos/loop-astronauta.webm" type="video/webm" />
-            <source src="/videos/loop-astronauta.mp4" type="video/mp4" />
+            {/* La misma toma de loop-astronauta.webm (6,5 MB) en AV1 (2 MB) y, para
+                navegadores sin AV1, en H.264. loop-astronauta.mp4 es otra toma. */}
+            <source src="/videos/hero-astronauta-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' />
+            <source src="/videos/hero-astronauta.mp4" type="video/mp4" />
           </video>
           <motion.div
             className="absolute left-[53%] top-[33%] h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(200,255,252,0.5),rgba(110,240,230,0.12),transparent)] blur-[40px] mix-blend-screen"

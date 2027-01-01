@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { serviceList } from "@/data/services";
 import { WHATSAPP_NUMBER } from "@/lib/contact";
+import { medirEvento } from "@/lib/medicion";
 import { enviarSolicitud, type SolicitudDatos } from "@/lib/enviar-solicitud";
 
 const EASE_OUT = "easeOut" as const;
@@ -108,6 +109,7 @@ export default function ContactForm() {
     } catch {
       /* sessionStorage no disponible */
     }
+    medirEvento("generate_lead", { servicio: valores.servicio });
     setHoneypot("");
     setEnviado(true);
   };

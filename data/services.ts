@@ -51,25 +51,25 @@ export const serviceCards: ServiceCard[] = [
   {
     title: "Presencia digital",
     subtitle: "Gestión de canales y diseño de contenido",
-    image: "/images/Presencia%20digital.png",
+    image: "/images/servicio-presencia-digital.webp",
     alt: "Plumínero negro dejando caer una gota de tinta sobre una piedra oscura",
   },
   {
     title: "Identidades poderosas",
     subtitle: "Lleva tus ideas a una identidad única",
-    image: "/images/Identidades%20poderosas.png",
+    image: "/images/servicio-identidades.webp",
     alt: "Gota de cristal suspendida de una rama con una luz en su interior, sobre fondo morado",
   },
   {
     title: "Estrategias de marca",
     subtitle: "Pauta y campañas que funcionan",
-    image: "/images/Estrategias%20de%20marca.png",
+    image: "/images/servicio-estrategias.webp",
     alt: "Carretera nocturna iluminada por rayos de luz que se pierden hacia el horizonte",
   },
   {
     title: "Sitios web y automatizaciones",
     subtitle: "Desarrollamos tus ideas digitales",
-    image: "/images/Sitios%20web.png",
+    image: "/images/servicio-sitios-web.webp",
     alt: "Dos cables eléctricos conectados con un destello de luz entre sus puntas",
   },
 ];

@@ -179,7 +179,7 @@ export default function Contact() {
             />
             {reduce ? (
               <Image
-                src="/images/flor_formulario.png"
+                src="/images/flor-formulario.webp"
                 alt=""
                 fill
                 unoptimized
@@ -190,7 +190,7 @@ export default function Contact() {
               <video
                 ref={videoRef}
                 className="absolute inset-0 z-[1] h-full w-full object-cover"
-                poster="/images/flor_formulario.png"
+                poster="/images/flor-formulario.webp"
                 muted
                 loop
                 playsInline
@@ -198,8 +198,8 @@ export default function Contact() {
                 aria-hidden="true"
                 tabIndex={-1}
               >
-                <source src="/videos/form-video.webm" type="video/webm" />
                 <source src="/videos/form-video.mp4" type="video/mp4" />
+                <source src="/videos/form-video.webm" type="video/webm" />
               </video>
             )}
 

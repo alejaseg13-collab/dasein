@@ -45,8 +45,8 @@ export default function NetworkSection() {
               aria-hidden="true"
               className="h-full w-full object-cover"
             >
-              <source src="/videos/loop-adn.webm" type="video/webm" />
               <source src="/videos/loop-adn.mp4" type="video/mp4" />
+              <source src="/videos/loop-adn.webm" type="video/webm" />
             </video>
           </div>
         </div>

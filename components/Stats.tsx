@@ -17,8 +17,8 @@ const clashDisplay = localFont({
   display: "swap",
 });
 
-const sharpSansBold = localFont({
-  src: "../public/fonts/sharp-sans/sharp-sans-bold.otf",
+const redHatBold = localFont({
+  src: "../public/fonts/red-hat-display/red-hat-display-bold.woff2",
   weight: "700",
   display: "swap",
 });
@@ -36,7 +36,9 @@ function Stat({ prefijo, valor, etiqueta, delay }: StatData & { delay: number })
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.3 });
-  const count = useMotionValue(reduce ? valor : 0);
+  // Parte del valor real para que el HTML prerenderizado (buscadores, IA, sin JS)
+  // diga "+35" y no "+0"; al entrar en pantalla baja a 0 y cuenta hacia arriba.
+  const count = useMotionValue(valor);
   const display = useTransform(count, (v) => Math.round(v));
 
   useEffect(() => {
@@ -45,6 +47,7 @@ function Stat({ prefijo, valor, etiqueta, delay }: StatData & { delay: number })
       return;
     }
     if (!inView) return;
+    count.set(0);
     const controls = animate(count, valor, { duration: 1.6, ease: EASE_OUT });
     return () => controls.stop();
   }, [inView, reduce, valor, count]);
@@ -66,7 +69,7 @@ function Stat({ prefijo, valor, etiqueta, delay }: StatData & { delay: number })
         <motion.span>{display}</motion.span>
       </span>
       <span
-        className={`${sharpSansBold.className} mt-3 text-[13px] font-bold uppercase leading-[1.4] text-white md:mt-4 md:text-[18px]`}
+        className={`${redHatBold.className} mt-3 text-[13px] font-bold uppercase leading-[1.4] text-white md:mt-4 md:text-[18px]`}
       >
         {etiqueta}
       </span>
@@ -105,7 +108,7 @@ export default function Stats() {
           />
 
           <h2
-            className={`${sharpSansBold.className} mt-8 text-[18px] font-bold uppercase leading-[1.65] text-white md:text-[19px]`}
+            className={`${redHatBold.className} mt-8 text-[18px] font-bold uppercase leading-[1.65] text-white md:text-[19px]`}
           >
             <motion.span {...enter(0.15)} className="block">
               UN EQUIPO LLENO

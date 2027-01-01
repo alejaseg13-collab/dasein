@@ -36,7 +36,9 @@ function Stat({ prefijo, valor, etiqueta, delay }: StatData & { delay: number })
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.3 });
-  const count = useMotionValue(reduce ? valor : 0);
+  // Parte del valor real para que el HTML prerenderizado (buscadores, IA, sin JS)
+  // diga "+35" y no "+0"; al entrar en pantalla baja a 0 y cuenta hacia arriba.
+  const count = useMotionValue(valor);
   const display = useTransform(count, (v) => Math.round(v));
 
   useEffect(() => {
@@ -45,6 +47,7 @@ function Stat({ prefijo, valor, etiqueta, delay }: StatData & { delay: number })
       return;
     }
     if (!inView) return;
+    count.set(0);
     const controls = animate(count, valor, { duration: 1.6, ease: EASE_OUT });
     return () => controls.stop();
   }, [inView, reduce, valor, count]);

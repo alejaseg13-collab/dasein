@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import Hero from "@/components/Hero";
@@ -13,6 +14,13 @@ import Contact from "@/components/Contact";
 import Testimonials from "@/components/Testimonials";
 import ClosingCta from "@/components/ClosingCta";
 import Footer from "@/components/Footer";
+import { datosEstructurados, metadatos, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
+
+export const metadata: Metadata = metadatos({
+  ruta: "/",
+  titulo: SITE_TITLE,
+  descripcion: SITE_DESCRIPTION,
+});
 
 // Máscara: el borde superior de la imagen se funde con el fondo anterior
 // (90 px de degradado) para que no se vea ninguna línea de costura. Los bordes
@@ -58,6 +66,12 @@ function Fondo({ src, style, recorta }: { src: string; style?: CSSProperties; re
 export default function Home() {
   return (
     <div className="grid flex-1 bg-[#08090b]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(datosEstructurados).replace(/</g, "\\u003c"),
+        }}
+      />
       <main className="relative z-10 col-start-1 row-start-1 w-full self-start">
         <div className="relative">
           <IntroProvider>

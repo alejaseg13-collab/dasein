@@ -19,7 +19,7 @@ export default function Divider() {
     <section className="relative z-10 px-6 md:px-[5.5%]">
       <div className="relative flex h-[40px] items-center justify-between px-5">
         <span className="text-[15px] leading-none text-white/70 md:text-[18px]">
-          © 2026.
+          © 2027.
         </span>
 
         <svg

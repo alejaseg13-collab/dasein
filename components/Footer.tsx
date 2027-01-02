@@ -181,7 +181,7 @@ export default function Footer() {
 
         <motion.div {...enter(1.15)} className="mt-10 flex flex-wrap gap-x-3 gap-y-4 lg:mt-[52px]">
           <p className="max-w-[170px] text-[15px] font-light leading-[1.5] text-white/75">
-            ©2026 Dasein Studio.
+            ©2027 Dasein Studio.
             <br />
             All rights reserved.
           </p>

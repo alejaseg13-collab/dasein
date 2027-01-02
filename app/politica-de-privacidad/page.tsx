@@ -4,12 +4,14 @@ import Header from "@/components/Header";
 import IntroProvider from "@/components/IntroProvider";
 import Footer from "@/components/Footer";
 import VolverButton from "@/components/VolverButton";
+import { metadatos } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Política de privacidad | Dasein Studio",
-  description:
+export const metadata: Metadata = metadatos({
+  ruta: "/politica-de-privacidad",
+  titulo: "Política de privacidad | Dasein Studio",
+  descripcion:
     "Autorización previa, expresa e informada para el tratamiento de datos personales de acuerdo con la Ley 1581 de 2012.",
-};
+});
 
 const PROPÓSITOS = [
   "Gestión de solicitudes: Atender consultas, requerimientos de información, asesorías y solicitudes de cotización o propuestas comerciales.",

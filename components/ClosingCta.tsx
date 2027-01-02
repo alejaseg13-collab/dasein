@@ -11,16 +11,16 @@ const WHATSAPP_NUMBER = "573209239138";
 
 const EASE_OUT = "easeOut" as const;
 
-// Misma fuente del párrafo "Si prefieres un contacto más directo…" (Sharp Sans),
+// Misma fuente del párrafo "Si prefieres un contacto más directo…" (Red Hat Display),
 // respetando la parte bold y la parte light del titular.
-const sharpBold = localFont({
-  src: "../public/fonts/sharp-sans/sharp-sans-extrabold.otf",
+const redHatExtraBold = localFont({
+  src: "../public/fonts/red-hat-display/red-hat-display-extrabold.woff2",
   weight: "800",
   display: "swap",
 });
 
-const sharpLight = localFont({
-  src: "../public/fonts/sharp-sans/sharp-sans-light.otf",
+const redHatLight = localFont({
+  src: "../public/fonts/red-hat-display/red-hat-display-light.woff2",
   weight: "300",
   display: "swap",
 });
@@ -99,14 +99,14 @@ export default function ClosingCta() {
         style={{ opacity: htmlVisible ? 1 : 0 }}
         className={`relative z-30 text-center text-[clamp(30px,12vw,48px)] uppercase leading-[1.05] tracking-[-0.01em] text-white md:z-10 md:text-[clamp(64px,7.2vw,108px)]`}
       >
-        <motion.span {...enter(0)} className={`block font-extrabold ${sharpBold.className}`}>
+        <motion.span {...enter(0)} className={`block font-extrabold ${redHatExtraBold.className}`}>
           Demos forma
         </motion.span>
         <motion.span {...enter(0.12)} className="block">
-          <span className={`font-extrabold ${sharpBold.className}`}>Y dirección</span>
-          <span className={`font-light ${sharpLight.className}`}> a tus</span>
+          <span className={`font-extrabold ${redHatExtraBold.className}`}>Y dirección</span>
+          <span className={`font-light ${redHatLight.className}`}> a tus</span>
         </motion.span>
-        <motion.span {...enter(0.24)} className={`block font-light ${sharpLight.className}`}>
+        <motion.span {...enter(0.24)} className={`block font-light ${redHatLight.className}`}>
           Proyectos
         </motion.span>
       </h2>

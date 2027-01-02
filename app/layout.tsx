@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Medicion from "@/components/Medicion";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
-const sharpSans = localFont({
+const redHatDisplay = localFont({
   src: [
-    { path: "../public/fonts/sharp-sans/sharp-sans-light.otf", weight: "300", style: "normal" },
-    { path: "../public/fonts/sharp-sans/sharp-sans.otf", weight: "400", style: "normal" },
-    { path: "../public/fonts/sharp-sans/sharp-sans-medium.otf", weight: "500", style: "normal" },
-    { path: "../public/fonts/sharp-sans/sharp-sans-semibold.otf", weight: "600", style: "normal" },
+    { path: "../public/fonts/red-hat-display/red-hat-display-light.woff2", weight: "300", style: "normal" },
+    { path: "../public/fonts/red-hat-display/red-hat-display-regular.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/red-hat-display/red-hat-display-medium.woff2", weight: "500", style: "normal" },
+    { path: "../public/fonts/red-hat-display/red-hat-display-semibold.woff2", weight: "600", style: "normal" },
+    { path: "../public/fonts/red-hat-display/red-hat-display-bold.woff2", weight: "700", style: "normal" },
   ],
-  variable: "--font-sharp-sans",
+  variable: "--font-red-hat",
   display: "swap",
 });
 
@@ -20,39 +23,18 @@ const swarshDaisy = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://daseinstudioco.com"),
-  title: "Dasein Studio",
-  description: "Estudio independiente. Desarrollo web/software | Marketing Digital | Branding",
-  // Vista previa al compartir (Facebook/Twitter/WhatsApp): si no hay og:image,
-  // el scraper toma cualquier imagen de la página (salía la niebla del hero).
-  openGraph: {
-    title: "Dasein Studio",
-    description: "Estudio independiente. Desarrollo web/software | Marketing Digital | Branding",
-    url: "https://daseinstudioco.com",
-    siteName: "Dasein Studio",
-    locale: "es_CO",
-    type: "website",
-    images: [
-      {
-        url: "/videos/poster-astronauta.jpg",
-        width: 1920,
-        height: 1080,
-        alt: "Dasein Studio",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Dasein Studio",
-    description: "Estudio independiente. Desarrollo web/software | Marketing Digital | Branding",
-    images: ["/videos/poster-astronauta.jpg"],
-  },
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${sharpSans.variable} ${swarshDaisy.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="es" className={`${redHatDisplay.variable} ${swarshDaisy.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Medicion />
+      </body>
     </html>
   );
 }

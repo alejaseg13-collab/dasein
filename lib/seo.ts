@@ -4,9 +4,9 @@ import { serviceCatalog } from "@/data/services";
 
 export const SITE_URL = "https://daseinstudioco.com";
 export const SITE_NAME = "Dasein Studio";
-export const SITE_TITLE = SITE_NAME;
+export const SITE_TITLE = "Dasein Studio | Branding, UI/UX y desarrollo web en Colombia";
 export const SITE_DESCRIPTION =
-  "Estudio independiente. Desarrollo web/software | Marketing Digital | Branding";
+  "Estudio independiente de Colombia. Diseñamos identidades de marca, sitios web, experiencias UI/UX, software a medida y comunicación digital.";
 
 type Pagina = {
   ruta: string;

@@ -17,8 +17,8 @@ const clashDisplay = localFont({
   display: "swap",
 });
 
-const sharpSansBold = localFont({
-  src: "../public/fonts/sharp-sans/sharp-sans-bold.otf",
+const redHatBold = localFont({
+  src: "../public/fonts/red-hat-display/red-hat-display-bold.woff2",
   weight: "700",
   display: "swap",
 });
@@ -69,7 +69,7 @@ function Stat({ prefijo, valor, etiqueta, delay }: StatData & { delay: number })
         <motion.span>{display}</motion.span>
       </span>
       <span
-        className={`${sharpSansBold.className} mt-3 text-[13px] font-bold uppercase leading-[1.4] text-white md:mt-4 md:text-[18px]`}
+        className={`${redHatBold.className} mt-3 text-[13px] font-bold uppercase leading-[1.4] text-white md:mt-4 md:text-[18px]`}
       >
         {etiqueta}
       </span>
@@ -108,7 +108,7 @@ export default function Stats() {
           />
 
           <h2
-            className={`${sharpSansBold.className} mt-8 text-[18px] font-bold uppercase leading-[1.65] text-white md:text-[19px]`}
+            className={`${redHatBold.className} mt-8 text-[18px] font-bold uppercase leading-[1.65] text-white md:text-[19px]`}
           >
             <motion.span {...enter(0.15)} className="block">
               UN EQUIPO LLENO

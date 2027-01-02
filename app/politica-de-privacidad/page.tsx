@@ -4,6 +4,8 @@ import Header from "@/components/Header";
 import IntroProvider from "@/components/IntroProvider";
 import Footer from "@/components/Footer";
 import VolverButton from "@/components/VolverButton";
+import PreferenciasCookies from "@/components/PreferenciasCookies";
+import { GA_ID } from "@/lib/medicion";
 import { metadatos } from "@/lib/seo";
 
 export const metadata: Metadata = metadatos({
@@ -81,6 +83,19 @@ export default function PoliticaDePrivacidad() {
                 otorgando mi consentimiento libre, previo, expreso e informado para el tratamiento
                 de mis datos personales.
               </p>
+
+              {GA_ID && (
+                <div id="cookies" className="scroll-mt-8 space-y-6">
+                  <h2 className="text-[26px] font-light text-white md:text-[32px]">Cookies</h2>
+                  <p>
+                    Si las aceptas, usamos cookies de Google Analytics para saber cuántas personas
+                    visitan la web, qué páginas ven y si usan el formulario o el botón de WhatsApp.
+                    No enviamos a Google lo que escribes en el formulario. Si las rechazas, Google
+                    Analytics no se carga.
+                  </p>
+                  <PreferenciasCookies />
+                </div>
+              )}
             </div>
 
             <VolverButton />

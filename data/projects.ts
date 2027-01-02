@@ -33,7 +33,7 @@ export const projects: Project[] = [
   {
     nombre: "CASA FÁCIL",
     anio: "© 2026.",
-    imagen: "/images/casafacil-portada.png",
+    imagen: "/images/casafacil-portada.webp",
     alt: "Escenario iluminado con el mensaje En Casa Fácil tú eres el protagonista y el logotipo de Casa Fácil",
     href: "/proyectos/casa-facil",
     // El recorte central del carrusel (1.64:1) cortaría la franja inferior
@@ -43,7 +43,7 @@ export const projects: Project[] = [
   {
     nombre: "BLACKHOST",
     anio: "© 2026.",
-    imagen: "/images/portada-2.png",
+    imagen: "/images/blackhost-portada.webp",
     alt: "Tablet sobre fondo naranja con la página de BlackHost: Transformamos inversión en ventas reales",
     href: "/proyectos/blackhost",
   },

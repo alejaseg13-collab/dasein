@@ -5,10 +5,11 @@ import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, MeshTransmissionMaterial, RoundedBox, Text } from "@react-three/drei";
 
-const FONT_BOLD = "/fonts/sharp-sans/sharp-sans-extrabold.otf";
-const FONT_LIGHT = "/fonts/sharp-sans/sharp-sans-light.otf";
-const FAM_BOLD = "SharpSansXB";
-const FAM_LIGHT = "SharpSansLight";
+// .woff y no .woff2: troika (drei/Text) no lee woff2.
+const FONT_BOLD = "/fonts/red-hat-display/red-hat-display-extrabold.woff";
+const FONT_LIGHT = "/fonts/red-hat-display/red-hat-display-light.woff";
+const FAM_BOLD = "RedHatDisplayXB";
+const FAM_LIGHT = "RedHatDisplayLight";
 
 /** Ancho real de un nodo del DOM (usa las mismas fuentes/weights/tracking que
  * el titular HTML → calza con lo que troika renderiza en el canvas). */

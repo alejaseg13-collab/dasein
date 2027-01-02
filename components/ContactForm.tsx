@@ -84,6 +84,8 @@ export default function ContactForm() {
       e.correo = "Ingresa un correo válido.";
     if (!valores.servicio) e.servicio = "Selecciona un servicio.";
     if (!valores.proyecto.trim()) e.proyecto = "Cuéntanos un poco de tu proyecto.";
+    else if (valores.proyecto.trim().length < 10)
+      e.proyecto = "Cuéntanos un poco más: mínimo 10 caracteres.";
     if (!valores.privacidad) e.privacidad = "Debes aceptar la política de privacidad.";
     return e;
   };
